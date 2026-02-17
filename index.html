@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Трекер привычек</title>
+  <style>
+    body { font-family: Arial; max-width: 900px; margin: 20px auto; }
+    input, select, button { margin: 5px 0; padding: 5px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background: #f2f2f2; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+
+<h2>Трекер привычек</h2>
+
+<h3>Статистика</h3>
+<div id="stats"></div>
+
+<h3>Добавить / Редактировать</h3>
+
+<div class="error" id="error"></div>
+
+<input type="text" id="title" placeholder="Привычка">
+<input type="text" id="category" placeholder="Период (день/неделя)">
+<input type="number" id="value" placeholder="Цель в день" min="0" max="999999">
+
+<select id="status">
+  <option value="active">Active</option>
+  <option value="done">Done</option>
+  <option value="archived">Archived</option>
+</select>
+
+<br>
+<button onclick="saveItem()">Сохранить</button>
+<button onclick="resetForm()">Сброс</button>
+
+<h3>Управление</h3>
+
+<input type="text" id="search" placeholder="Поиск по названию">
+
+<select id="filterStatus">
+  <option value="all">Все</option>
+  <option value="active">Active</option>
+  <option value="done">Done</option>
+  <option value="archived">Archived</option>
+</select>
+
+<select id="sortValue">
+  <option value="none">Без сортировки</option>
+  <option value="asc">По возрастанию</option>
+  <option value="desc">По убыванию</option>
+</select>
+
+<table>
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Привычка</th>
+      <th>Период</th>
+      <th>Цель</th>
+      <th>Статус</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody id="list"></tbody>
+</table>
+
+<script src="app.js"></script>
+</body>
+</html>
